@@ -3,10 +3,11 @@ import {
   DIFFICULTY_KEYS,
   type DifficultyKey,
 } from "../../../data/versions/constants";
-import type { Bpm } from "../../../types/versions";
+import type { Bpm, Song } from "../../../types/versions";
 import type { PlayStyle } from "../../settings/playStyle";
 import { parseCsvCount, parseCsvLamp, readCsvTable } from "../data/playCsv";
 import type { lamps } from "./searchPresentation";
+import { getDjLevel } from "./djLevel";
 import { masterVersions } from "./masterVersions";
 
 type Lamp = keyof typeof lamps;
@@ -21,6 +22,8 @@ type PlayChart = {
 };
 type Chart = {
   level: number | null;
+  notes: number | null;
+  djLevel: ReturnType<typeof getDjLevel>;
   lamp: Lamp | null;
   misses: number | null;
   options: number | null;
@@ -296,34 +299,49 @@ function formatBpm({ min, max }: Bpm) {
   return max == null || min === max ? String(min) : `${min}-${max}`;
 }
 
+function buildCatalogCharts(playStyle: PlayStyle, record?: PlayRecord, song?: Song) {
+  const style = playStyle === "SP" ? "sp" : "dp";
+  return DIFFICULTY_KEYS.map((difficulty): Chart | null => {
+    const chart = song?.difficulty[style][difficulty];
+    const playedChart = record?.charts[difficulty];
+    if (chart?.level == null && !playedChart?.played) return null;
+    const notes = chart?.notes ?? null;
+    const score = playedChart?.score ?? null;
+    return {
+      level: chart?.level ?? null,
+      notes,
+      djLevel: getDjLevel(score, notes),
+      lamp: playedChart ? playedChart.lamp : "NO_PLAY",
+      misses: playedChart?.misses ?? null,
+      score,
+      plays: playedChart?.plays ?? null,
+      lastPlayed: playedChart?.lastPlayed ?? null,
+      lastScoreUpdated: playedChart?.lastScoreUpdated ?? null,
+      options: chart?.level == null ? null : chart.options,
+      bpmRange: chart?.bpm,
+      bpm: chart?.bpm ? formatBpm(chart.bpm) : undefined,
+    };
+  });
+}
+
+export function buildSongForPlayStyle(song: CatalogSong, playStyle: PlayStyle, record?: PlayRecord): CatalogSong {
+  const version = song.csvIdentity ? undefined : keyedMasterVersions.find(({ id }) => id === song.versionIds[0]);
+  const index = Number(song.id.split(":")[1]);
+  const masterSong = version?.songs[index]?.song;
+  return { ...song, charts: buildCatalogCharts(playStyle, record, masterSong) };
+}
+
 export function buildSongCatalog(
   playStyle: PlayStyle,
   records: PlayRecords,
 ): CatalogSong[] {
-  const style = playStyle === "SP" ? "sp" : "dp";
   const matchRecord = createRecordMatcher(records);
   const matched = new Set<PlayRecord>();
   const catalog: CatalogSong[] = keyedMasterVersions.flatMap((version) =>
     version.songs.flatMap(({ song, key }, index) => {
       const playRecord = matchRecord(key, version.id);
       if (playRecord) matched.add(playRecord);
-      const charts = DIFFICULTY_KEYS.map((difficulty): Chart | null => {
-        const chart = song.difficulty[style][difficulty];
-        const playedChart = playRecord?.charts[difficulty];
-        if (chart?.level == null && !playedChart?.played) return null;
-        return {
-          level: chart?.level ?? null,
-          lamp: playedChart ? playedChart.lamp : "NO_PLAY",
-          misses: playedChart?.misses ?? null,
-          score: playedChart?.score ?? null,
-          plays: playedChart?.plays ?? null,
-          lastPlayed: playedChart?.lastPlayed ?? null,
-          lastScoreUpdated: playedChart?.lastScoreUpdated ?? null,
-          options: chart?.level == null ? null : chart.options,
-          bpmRange: chart?.bpm,
-          bpm: chart?.bpm ? formatBpm(chart.bpm) : undefined,
-        };
-      });
+      const charts = buildCatalogCharts(playStyle, playRecord, song);
       if (!charts.some(Boolean)) return [];
       return [
         {
@@ -356,21 +374,7 @@ export function buildSongCatalog(
         genre: "不明",
         bpm: "不明",
         csvIdentity: { artist: record.artist, version: record.version },
-        charts: DIFFICULTY_KEYS.map((difficulty) => {
-          const chart = record.charts[difficulty];
-          return chart?.played
-            ? {
-                level: null,
-                lamp: chart.lamp,
-                misses: chart.misses,
-                score: chart.score,
-                plays: chart.plays,
-                lastPlayed: chart.lastPlayed,
-                lastScoreUpdated: chart.lastScoreUpdated,
-                options: null,
-              }
-            : null;
-        }),
+        charts: buildCatalogCharts(playStyle, record),
       });
     }
   }

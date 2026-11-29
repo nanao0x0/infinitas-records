@@ -1,15 +1,16 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import {
   DIFFICULTY_KEYS,
   MUSIC_OPTIONS,
   type DifficultyKey,
 } from "../../../data/versions/constants";
+import { versionChoices } from "../../pages/search/masterVersions";
 import { difficulties, lamps } from "../../pages/search/searchPresentation";
 import type { CatalogSong } from "../../pages/search/songCatalog";
-import type { PlayStyle } from "../../settings/playStyle";
+import { playStyles, type PlayStyle } from "../../settings/playStyle";
 import { useSlideDialog } from "../layout/useSlideDialog";
 import { ScoreHistoryChart } from "./ScoreHistoryChart";
-import { useSongHistory } from "./useSongHistory";
+import { useSongDetailData } from "./useSongDetailData";
 
 const accents = [
   ["border-lime-600 dark:border-lime-400", "#65a30d", "#a3e635"],
@@ -28,6 +29,8 @@ const lampLabels = {
   EX_HARD: "EX HARD CLEAR",
   FC: "FULL COMBO",
 };
+const statCardClass =
+  "min-w-0 rounded-md border border-zinc-200 bg-white px-2.5 py-2.5 sm:px-3 dark:border-zinc-700/70 dark:bg-zinc-800";
 
 export type SongDetailModalProps = {
   song: CatalogSong;
@@ -42,26 +45,30 @@ function formatStat(value: number | null) {
 
 export default function SongDetailModal({
   song,
-  playStyle,
+  playStyle: initialPlayStyle,
   initialDifficulty,
   onClose,
 }: SongDetailModalProps) {
   const { dialogProps, requestClose } = useSlideDialog(onClose);
+  const title = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
   const panelId = useId();
-  const enabled = song.charts.flatMap((chart, index) => (chart ? [index] : []));
-  const [selected, setSelected] = useState(() => {
-    const requested = initialDifficulty
-      ? DIFFICULTY_KEYS.indexOf(initialDifficulty)
-      : -1;
-    return enabled.includes(requested)
-      ? requested
-      : enabled.includes(3)
-        ? 3
-        : (enabled[0] ?? -1);
-  });
-  const history = useSongHistory(song, playStyle);
-  const chart = song.charts[selected];
+  const [playStyle, setPlayStyle] = useState(initialPlayStyle);
+  const [requested, setRequested] = useState(() =>
+    initialDifficulty ? DIFFICULTY_KEYS.indexOf(initialDifficulty) : -1,
+  );
+  const { song: displayedSong, failed, history } = useSongDetailData(song, playStyle, initialPlayStyle);
+  const versionId = song.versionIds.length === 1 ? song.versionIds[0] : undefined;
+  const versionLabel = versionChoices.find(({ value }) => value === versionId)?.label ?? song.version;
+  const charts = displayedSong?.charts ?? [];
+  const enabled = charts.flatMap((chart, index) => (chart ? [index] : []));
+  const selected = enabled.includes(requested)
+    ? requested
+    : enabled.includes(3) ? 3 : (enabled[0] ?? -1);
+  useEffect(() => {
+    title.current?.focus({ preventScroll: true });
+  }, []);
+  const chart = charts[selected];
   const diff = difficulties[selected];
   const lamp = chart?.lamp ? lamps[chart.lamp] : undefined;
   const points = history?.scores[DIFFICULTY_KEYS[selected]];
@@ -84,8 +91,10 @@ export default function SongDetailModal({
       <header className="flex items-start justify-between gap-4 border-b border-zinc-200 px-4 pt-4 pb-4 sm:px-6 sm:pt-5 dark:border-zinc-700">
         <div className="min-w-0">
           <h2
+            ref={title}
             id={titleId}
-            className="text-xl leading-tight font-bold tracking-wide wrap-anywhere text-zinc-900 sm:text-2xl dark:text-zinc-50"
+            tabIndex={-1}
+            className="text-xl leading-tight font-bold tracking-wide wrap-anywhere text-zinc-900 outline-none sm:text-2xl dark:text-zinc-50"
           >
             {song.title}
           </h2>
@@ -95,10 +104,9 @@ export default function SongDetailModal({
         </div>
         <button
           type="button"
-          autoFocus
           aria-label="閉じる"
           onClick={requestClose}
-          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-zinc-400 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-700 dark:hover:text-zinc-100"
+          className="flex size-10 shrink-0 cursor-pointer items-center justify-center rounded-full text-zinc-400 outline-none transition-colors [-webkit-tap-highlight-color:transparent] hover:bg-zinc-100 hover:text-zinc-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-solid focus-visible:outline-zinc-500 dark:hover:bg-zinc-700 dark:hover:text-zinc-100 dark:focus-visible:outline-zinc-400"
         >
           <span
             className="material-symbols-outlined text-xl!"
@@ -114,7 +122,7 @@ export default function SongDetailModal({
           {[
             ["ジャンル", song.genre],
             ["BPM", song.bpm],
-            ["プレースタイル", playStyle],
+            ["収録バージョン", versionLabel],
           ].map(([label, value]) => (
             <div key={label}>
               <dt className="text-xs text-zinc-500 dark:text-zinc-400">
@@ -123,7 +131,7 @@ export default function SongDetailModal({
               <dd className="text-xs font-medium wrap-anywhere text-zinc-800 tabular-nums sm:text-sm dark:text-zinc-200">
                 {value}
                 {label === "BPM" &&
-                  song.charts.map(
+                  charts.map(
                     (item, index) =>
                       item?.bpm &&
                       item.bpm !== song.bpm && (
@@ -142,13 +150,35 @@ export default function SongDetailModal({
         </dl>
 
         <div>
-          <p className="mb-2 text-xs text-zinc-500 dark:text-zinc-400">
-            譜面を選択
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            {enabled.length > 0 && (
+              <p className="text-xs text-zinc-500 dark:text-zinc-400">譜面を選択</p>
+            )}
+            <div role="group" aria-label="詳細のプレースタイル" className="ml-auto flex rounded-sm border border-zinc-200 bg-white p-0.5 dark:border-zinc-700 dark:bg-zinc-900">
+              {playStyles.map((style) => (
+                <button
+                  key={style}
+                  type="button"
+                  aria-pressed={playStyle === style}
+                  className={`cursor-pointer rounded-sm px-3 py-1.5 text-xs leading-none font-bold transition-colors ${playStyle === style
+                    ? "bg-zinc-600 text-white dark:bg-zinc-100 dark:text-zinc-900"
+                    : "text-zinc-700 hover:bg-zinc-100 dark:text-zinc-200 dark:hover:bg-zinc-700"}`}
+                  onClick={() => setPlayStyle(style)}
+                >
+                  {style}
+                </button>
+              ))}
+            </div>
+          </div>
+          {failed && (
+            <p role="status" className="mt-2 text-xs text-zinc-500 dark:text-zinc-400">
+              プレーデータを読み込めませんでした。
+            </p>
+          )}
           <div
             role="tablist"
             aria-label="譜面を選択"
-            className="grid grid-cols-5 gap-1.5 sm:gap-2.5"
+            className={enabled.length ? "mt-2 grid grid-cols-5 gap-1.5 sm:gap-2.5" : "hidden"}
             onKeyDown={(event) => {
               const current = enabled.indexOf(selected);
               const next =
@@ -163,14 +193,14 @@ export default function SongDetailModal({
                         : undefined;
               if (next === undefined) return;
               event.preventDefault();
-              setSelected(next);
+              setRequested(next);
               event.currentTarget
                 .querySelector<HTMLButtonElement>(`[data-index="${next}"]`)
                 ?.focus();
             }}
           >
             {difficulties.map((item, index) => {
-              const available = song.charts[index];
+              const available = charts[index];
               const tabLamp = available?.lamp
                 ? lamps[available.lamp]
                 : undefined;
@@ -187,7 +217,7 @@ export default function SongDetailModal({
                   aria-label={item.name}
                   tabIndex={active ? 0 : -1}
                   disabled={!available}
-                  onClick={() => setSelected(index)}
+                  onClick={() => setRequested(index)}
                   className={`flex min-w-0 flex-col items-center gap-1.5 rounded-md border-2 px-1.5 py-2 transition-colors sm:px-2 ${
                     active
                       ? `bg-white dark:bg-zinc-800 ${accents[index][0]}`
@@ -238,6 +268,11 @@ export default function SongDetailModal({
                   {diff.name}{" "}
                   {chart.level == null ? "Lv.不明" : `Lv.${chart.level}`}
                 </span>
+                {chart.notes != null && (
+                  <span className="text-xs text-zinc-500 tabular-nums dark:text-zinc-400">
+                    {formatStat(chart.notes)} ノーツ
+                  </span>
+                )}
               </div>
               <span
                 className={`inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-2.5 py-1 text-xs font-bold sm:gap-2 sm:px-3 dark:border-transparent dark:bg-zinc-950/80 ${lamp?.text ?? "text-zinc-500"}`}
@@ -248,27 +283,52 @@ export default function SongDetailModal({
                 {chart.lamp ? lampLabels[chart.lamp] : "不明"}
               </span>
             </div>
-            <dl className="grid grid-cols-3 gap-2 sm:gap-3">
-              {(
-                [
-                  ["スコア", chart.score],
+            <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 sm:gap-3">
+              <dl className={statCardClass}>
+                <dt className="text-xs text-zinc-500 dark:text-zinc-400">
+                  スコア
+                </dt>
+                <dd className="mt-1 tabular-nums">
+                  {chart.djLevel && (
+                    <span className="flex flex-wrap items-baseline gap-x-1.5 sm:gap-x-2">
+                      <span className="text-2xl leading-none font-bold text-zinc-900 sm:text-3xl dark:text-zinc-50">
+                        <span className="sr-only">DJ LEVEL </span>
+                        {chart.djLevel.rank}
+                      </span>
+                      <span className="text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                        {chart.djLevel.difference}
+                      </span>
+                    </span>
+                  )}
+                  <span className="mt-1 block text-sm font-semibold text-zinc-800 sm:text-base dark:text-zinc-200">
+                    {formatStat(chart.score)}
+                  </span>
+                </dd>
+              </dl>
+              <dl className={`${statCardClass} grid content-center gap-2 text-sm`}>
+                {([
                   ["ミスカウント", chart.misses],
                   ["プレー回数", chart.plays],
-                ] as const
-              ).map(([label, value]) => (
-                <div
-                  key={label}
-                  className="rounded-md border border-zinc-200 bg-white px-3 py-2.5 dark:border-zinc-700/70 dark:bg-zinc-800"
-                >
+                ] as const).map(([label, value]) => (
+                  <div key={label} className="flex flex-wrap items-baseline justify-between gap-x-2">
+                    <dt className="text-xs text-zinc-500 dark:text-zinc-400">
+                      {label}
+                    </dt>
+                    <dd className="font-semibold text-zinc-800 tabular-nums dark:text-zinc-200">
+                      {formatStat(value)}
+                    </dd>
+                  </div>
+                ))}
+                <div className="flex flex-wrap items-baseline justify-between gap-x-2 gap-y-0.5">
                   <dt className="text-xs text-zinc-500 dark:text-zinc-400">
-                    {label}
+                    最終プレー日時
                   </dt>
-                  <dd className="mt-0.5 text-base font-bold text-zinc-900 tabular-nums sm:text-lg dark:text-zinc-50">
-                    {formatStat(value)}
+                  <dd className="font-semibold text-zinc-800 tabular-nums dark:text-zinc-200">
+                    {chart.lastPlayed ?? "—"}
                   </dd>
                 </div>
-              ))}
-            </dl>
+              </dl>
+            </div>
             <div className="flex flex-wrap items-center gap-2 pt-0.5">
               <span className="text-xs text-zinc-500 dark:text-zinc-400">
                 譜面オプション
@@ -323,8 +383,8 @@ export default function SongDetailModal({
             </div>
           </section>
         ) : (
-          <p className="text-sm text-zinc-500 dark:text-zinc-400">
-            確認できる譜面情報がありません。
+          <p role="status" className="text-sm text-zinc-500 dark:text-zinc-400">
+            {displayedSong ? "このプレースタイルの譜面情報がありません。" : "譜面データを読み込み中…"}
           </p>
         )}
       </div>

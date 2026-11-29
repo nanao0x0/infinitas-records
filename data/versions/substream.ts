@@ -21,14 +21,17 @@ const data: VersionData = {
           },
           normal: {
             level: 3,
+            notes: 270,
             options: 0,
           },
           hyper: {
             level: 4,
+            notes: 330,
             options: 0,
           },
           another: {
             level: 4,
+            notes: 362,
             options: 0,
           },
           leggendaria: {
@@ -39,10 +42,12 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 288,
             options: 0,
           },
           hyper: {
             level: 5,
+            notes: 363,
             options: 0,
           },
           another: {
@@ -72,14 +77,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 250,
             options: 0,
           },
           hyper: {
             level: 4,
+            notes: 255,
             options: 0,
           },
           another: {
             level: 5,
+            notes: 333,
             options: 0,
           },
           leggendaria: {
@@ -90,14 +98,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 283,
             options: 0,
           },
           hyper: {
             level: 4,
+            notes: 293,
             options: 0,
           },
           another: {
             level: 7,
+            notes: 364,
             options: 0,
           },
           leggendaria: {
@@ -123,14 +134,17 @@ const data: VersionData = {
           },
           normal: {
             level: 3,
+            notes: 211,
             options: 0,
           },
           hyper: {
             level: 6,
+            notes: 417,
             options: 0,
           },
           another: {
             level: 9,
+            notes: 536,
             options: 0,
           },
           leggendaria: {
@@ -141,14 +155,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 211,
             options: 0,
           },
           hyper: {
             level: 6,
+            notes: 417,
             options: 0,
           },
           another: {
             level: 9,
+            notes: 538,
             options: 0,
           },
           leggendaria: {
@@ -174,10 +191,12 @@ const data: VersionData = {
           },
           normal: {
             level: 2,
+            notes: 98,
             options: 0,
           },
           hyper: {
             level: 3,
+            notes: 122,
             options: 0,
           },
           another: {
@@ -192,10 +211,12 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 2,
+            notes: 119,
             options: 0,
           },
           hyper: {
             level: 3,
+            notes: 122,
             options: 0,
           },
           another: {
@@ -225,14 +246,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 280,
             options: 0,
           },
           hyper: {
             level: 6,
+            notes: 376,
             options: 0,
           },
           another: {
             level: 8,
+            notes: 562,
             options: 0,
           },
           leggendaria: {
@@ -243,14 +267,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 280,
             options: 0,
           },
           hyper: {
             level: 6,
+            notes: 406,
             options: 0,
           },
           another: {
             level: 9,
+            notes: 581,
             options: 0,
           },
           leggendaria: {
@@ -276,14 +303,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 398,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 530,
             options: 0,
           },
           another: {
             level: 8,
+            notes: 581,
             options: 0,
           },
           leggendaria: {
@@ -294,14 +324,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 456,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 718,
             options: 0,
           },
           another: {
             level: 7,
+            notes: 581,
             options: 0,
           },
           leggendaria: {

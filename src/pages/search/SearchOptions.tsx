@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { DIFFICULTY_KEYS, LEVELS } from "../../../data/versions/constants";
+import { djLevels } from "./djLevel";
 import { difficulties, lamps } from "./searchPresentation";
 import {
   chartFlags,
@@ -151,6 +152,7 @@ function NumberRange({
       <div className="flex items-center gap-2">
         <input
           type="number"
+          inputMode="numeric"
           min={0}
           max={max}
           value={range.min}
@@ -162,6 +164,7 @@ function NumberRange({
         <span className="text-sm text-zinc-400">〜</span>
         <input
           type="number"
+          inputMode="numeric"
           min={0}
           max={max}
           value={range.max}
@@ -189,6 +192,7 @@ const lampChips = Object.entries(lamps).map(([value, { label, dot }]) => ({
   dot,
   value,
 }));
+const djLevelChips = djLevels.map((rank) => ({ label: rank, value: rank }));
 
 export function SearchOptions({
   filters,
@@ -218,6 +222,7 @@ export function SearchOptions({
       filters.difficulties,
       filters.levels,
       filters.lamps,
+      filters.djLevels,
     ].filter((values) => values.length).length +
     Object.values(filters.flags).filter((value) => value !== "any").length +
     Number(Boolean(filters.bpm.min || filters.bpm.max)) +
@@ -307,12 +312,20 @@ export function SearchOptions({
               />
             </div>
             <div className="grid items-start gap-5 border-t border-dashed border-zinc-200 pt-4 lg:grid-cols-[1fr_280px] dark:border-zinc-700">
-              <ChipGroup
-                title="クリアランプ"
-                chips={lampChips}
-                selected={filters.lamps}
-                onChange={(lamps) => onChange({ ...filters, lamps })}
-              />
+              <div className="space-y-5">
+                <ChipGroup
+                  title="クリアランプ"
+                  chips={lampChips}
+                  selected={filters.lamps}
+                  onChange={(lamps) => onChange({ ...filters, lamps })}
+                />
+                <ChipGroup
+                  title="DJ LEVEL"
+                  chips={djLevelChips}
+                  selected={filters.djLevels}
+                  onChange={(djLevels) => onChange({ ...filters, djLevels })}
+                />
+              </div>
               <NumberRange
                 title="BP範囲（ミスカウント）"
                 max={9999}

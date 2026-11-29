@@ -9,6 +9,7 @@ export interface Bpm {
 
 export interface DifficultyDetail {
   level: number | null;
+  notes?: number;
   options: OptionValue;
   bpm?: Bpm;
 }

@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { CategoryScale, Chart, Filler, LinearScale, LineController, LineElement, PointElement, Tooltip } from 'chart.js'
-import type { ScorePoint } from './useSongHistory'
+import type { ScorePoint } from './useSongDetailData'
 
 Chart.register(CategoryScale, LinearScale, LineController, LineElement, PointElement, Filler, Tooltip)
 

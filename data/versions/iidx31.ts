@@ -21,14 +21,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 639,
             options: 4,
           },
           hyper: {
             level: 10,
+            notes: 1124,
             options: 4,
           },
           another: {
             level: 12,
+            notes: 1534,
             options: 4,
           },
           leggendaria: {
@@ -39,14 +42,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 620,
             options: 5,
           },
           hyper: {
             level: 10,
+            notes: 1043,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1606,
             options: 5,
           },
           leggendaria: {
@@ -72,14 +78,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 498,
             options: 1,
           },
           hyper: {
             level: 8,
+            notes: 797,
             options: 1,
           },
           another: {
             level: 10,
+            notes: 1285,
             options: 1,
           },
           leggendaria: {
@@ -90,14 +99,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 507,
             options: 1,
           },
           hyper: {
             level: 8,
+            notes: 789,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1258,
             options: 1,
           },
           leggendaria: {
@@ -123,14 +135,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 509,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 789,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1135,
             options: 0,
           },
           leggendaria: {
@@ -141,14 +156,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 479,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 759,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1041,
             options: 0,
           },
           leggendaria: {
@@ -174,14 +192,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 667,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 933,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1322,
             options: 0,
           },
           leggendaria: {
@@ -192,14 +213,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 643,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 953,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1248,
             options: 0,
           },
           leggendaria: {
@@ -225,14 +249,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 443,
             options: 1,
           },
           hyper: {
             level: 7,
+            notes: 704,
             options: 1,
           },
           another: {
             level: 10,
+            notes: 1287,
             options: 1,
           },
           leggendaria: {
@@ -243,14 +270,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 456,
             options: 1,
           },
           hyper: {
             level: 8,
+            notes: 873,
             options: 1,
           },
           another: {
             level: 10,
+            notes: 1369,
             options: 1,
           },
           leggendaria: {
@@ -276,14 +306,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 775,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1277,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 2357,
             options: 0,
           },
           leggendaria: {
@@ -294,14 +327,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 769,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1302,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 2354,
             options: 0,
           },
           leggendaria: {
@@ -327,14 +363,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 526,
             options: 17,
           },
           hyper: {
             level: 9,
+            notes: 1035,
             options: 17,
           },
           another: {
             level: 11,
+            notes: 1416,
             options: 17,
           },
           leggendaria: {
@@ -345,14 +384,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 547,
             options: 17,
           },
           hyper: {
             level: 9,
+            notes: 1021,
             options: 17,
           },
           another: {
             level: 11,
+            notes: 1426,
             options: 17,
           },
           leggendaria: {
@@ -378,14 +420,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 339,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 659,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1114,
             options: 0,
           },
           leggendaria: {
@@ -396,14 +441,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 343,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 689,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1077,
             options: 0,
           },
           leggendaria: {
@@ -429,14 +477,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 621,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 984,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1804,
             options: 0,
           },
           leggendaria: {
@@ -447,14 +498,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 617,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 994,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1772,
             options: 0,
           },
           leggendaria: {
@@ -480,14 +534,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 665,
             options: 4,
           },
           hyper: {
             level: 10,
+            notes: 1095,
             options: 4,
           },
           another: {
             level: 12,
+            notes: 1617,
             options: 4,
           },
           leggendaria: {
@@ -498,14 +555,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 694,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1030,
             options: 4,
           },
           another: {
             level: 12,
+            notes: 1600,
             options: 4,
           },
           leggendaria: {
@@ -527,18 +587,22 @@ const data: VersionData = {
         sp: {
           beginner: {
             level: 3,
+            notes: 277,
             options: 0,
           },
           normal: {
             level: 5,
+            notes: 494,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 847,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1435,
             options: 0,
           },
           leggendaria: {
@@ -549,14 +613,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 500,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 858,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1419,
             options: 0,
           },
           leggendaria: {
@@ -582,14 +649,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 567,
             options: 1,
           },
           hyper: {
             level: 8,
+            notes: 749,
             options: 1,
           },
           another: {
             level: 10,
+            notes: 997,
             options: 1,
           },
           leggendaria: {
@@ -600,14 +670,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 566,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 815,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1057,
             options: 1,
           },
           leggendaria: {
@@ -633,14 +706,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 749,
             options: 2,
           },
           hyper: {
             level: 10,
+            notes: 1209,
             options: 10,
           },
           another: {
             level: 12,
+            notes: 1875,
             options: 10,
           },
           leggendaria: {
@@ -651,14 +727,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 789,
             options: 2,
           },
           hyper: {
             level: 10,
+            notes: 1294,
             options: 10,
           },
           another: {
             level: 12,
+            notes: 1984,
             options: 10,
           },
           leggendaria: {
@@ -684,14 +763,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 522,
             options: 5,
           },
           hyper: {
             level: 8,
+            notes: 838,
             options: 5,
           },
           another: {
             level: 11,
+            notes: 1518,
             options: 5,
           },
           leggendaria: {
@@ -702,14 +784,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 537,
             options: 4,
           },
           hyper: {
             level: 8,
+            notes: 817,
             options: 4,
           },
           another: {
             level: 11,
+            notes: 1410,
             options: 4,
           },
           leggendaria: {
@@ -735,14 +820,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 665,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1178,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1900,
             options: 0,
           },
           leggendaria: {
@@ -753,14 +841,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 655,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1260,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1821,
             options: 0,
           },
           leggendaria: {
@@ -786,14 +877,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 496,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 889,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1171,
             options: 1,
           },
           leggendaria: {
@@ -804,14 +898,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 509,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 909,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1259,
             options: 1,
           },
           leggendaria: {
@@ -837,14 +934,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 454,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 744,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1251,
             options: 0,
           },
           leggendaria: {
@@ -855,14 +955,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 464,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 744,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1132,
             options: 0,
           },
           leggendaria: {
@@ -888,14 +991,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 537,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 852,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1409,
             options: 1,
           },
           leggendaria: {
@@ -906,14 +1012,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 517,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 877,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1420,
             options: 1,
           },
           leggendaria: {
@@ -939,14 +1048,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 461,
             options: 5,
           },
           hyper: {
             level: 10,
+            notes: 834,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1389,
             options: 5,
           },
           leggendaria: {
@@ -957,14 +1069,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 513,
             options: 5,
           },
           hyper: {
             level: 10,
+            notes: 846,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1349,
             options: 5,
           },
           leggendaria: {
@@ -990,14 +1105,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 622,
             options: 17,
           },
           hyper: {
             level: 9,
+            notes: 1015,
             options: 17,
           },
           another: {
             level: 11,
+            notes: 1437,
             options: 17,
           },
           leggendaria: {
@@ -1008,14 +1126,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 601,
             options: 5,
           },
           hyper: {
             level: 9,
+            notes: 920,
             options: 5,
           },
           another: {
             level: 11,
+            notes: 1322,
             options: 5,
           },
           leggendaria: {
@@ -1041,14 +1162,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 560,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 993,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1587,
             options: 1,
           },
           leggendaria: {
@@ -1059,14 +1183,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 611,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 1040,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1520,
             options: 1,
           },
           leggendaria: {
@@ -1092,14 +1219,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 391,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 793,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1286,
             options: 0,
           },
           leggendaria: {
@@ -1110,14 +1240,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 416,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 797,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1234,
             options: 0,
           },
           leggendaria: {
@@ -1143,14 +1276,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 632,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1107,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1384,
             options: 0,
           },
           leggendaria: {
@@ -1161,14 +1297,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 623,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1062,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1345,
             options: 0,
           },
           leggendaria: {
@@ -1194,14 +1333,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 559,
             options: 5,
           },
           hyper: {
             level: 9,
+            notes: 911,
             options: 5,
           },
           another: {
             level: 11,
+            notes: 1499,
             options: 5,
           },
           leggendaria: {
@@ -1212,14 +1354,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 555,
             options: 5,
           },
           hyper: {
             level: 9,
+            notes: 899,
             options: 5,
           },
           another: {
             level: 11,
+            notes: 1444,
             options: 5,
           },
           leggendaria: {
@@ -1245,14 +1390,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 553,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 913,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1432,
             options: 1,
           },
           leggendaria: {
@@ -1263,14 +1411,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 552,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 896,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1376,
             options: 5,
           },
           leggendaria: {
@@ -1292,18 +1443,22 @@ const data: VersionData = {
         sp: {
           beginner: {
             level: 2,
+            notes: 208,
             options: 0,
           },
           normal: {
             level: 4,
+            notes: 421,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 775,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1109,
             options: 0,
           },
           leggendaria: {
@@ -1314,14 +1469,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 488,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 809,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1163,
             options: 0,
           },
           leggendaria: {
@@ -1347,14 +1505,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 458,
             options: 1,
           },
           hyper: {
             level: 7,
+            notes: 763,
             options: 5,
           },
           another: {
             level: 10,
+            notes: 1214,
             options: 5,
           },
           leggendaria: {
@@ -1365,14 +1526,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 466,
             options: 1,
           },
           hyper: {
             level: 7,
+            notes: 733,
             options: 5,
           },
           another: {
             level: 10,
+            notes: 1129,
             options: 5,
           },
           leggendaria: {
@@ -1398,14 +1562,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 486,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 869,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1393,
             options: 0,
           },
           leggendaria: {
@@ -1416,14 +1583,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 470,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 908,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1412,
             options: 0,
           },
           leggendaria: {
@@ -1449,14 +1619,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 882,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1271,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1959,
             options: 0,
           },
           leggendaria: {
@@ -1467,14 +1640,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 879,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1275,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1909,
             options: 0,
           },
           leggendaria: {
@@ -1500,14 +1676,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 628,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1133,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1842,
             options: 0,
           },
           leggendaria: {
@@ -1518,14 +1697,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 653,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1166,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1787,
             options: 0,
           },
           leggendaria: {
@@ -1551,14 +1733,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 599,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1028,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1762,
             options: 1,
           },
           leggendaria: {
@@ -1569,14 +1754,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 663,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1035,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1759,
             options: 1,
           },
           leggendaria: {
@@ -1602,14 +1790,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 572,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 967,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1645,
             options: 1,
           },
           leggendaria: {
@@ -1620,14 +1811,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 593,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 966,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1546,
             options: 1,
           },
           leggendaria: {
@@ -1653,18 +1847,22 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 427,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 769,
             options: 0,
           },
           another: {
             level: 9,
+            notes: 1107,
             options: 0,
           },
           leggendaria: {
             level: 11,
+            notes: 1507,
             options: 0,
             bpm: {
               min: 108,
@@ -1675,18 +1873,22 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 432,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 784,
             options: 0,
           },
           another: {
             level: 9,
+            notes: 1065,
             options: 0,
           },
           leggendaria: {
             level: 11,
+            notes: 1546,
             options: 0,
             bpm: {
               min: 108,
@@ -1712,14 +1914,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 509,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 830,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1224,
             options: 0,
           },
           leggendaria: {
@@ -1730,14 +1935,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 512,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 835,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1301,
             options: 0,
           },
           leggendaria: {
@@ -1763,14 +1971,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 592,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1178,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1598,
             options: 1,
           },
           leggendaria: {
@@ -1781,14 +1992,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 598,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1200,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1649,
             options: 1,
           },
           leggendaria: {
@@ -1814,14 +2028,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 565,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 998,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1305,
             options: 1,
           },
           leggendaria: {
@@ -1832,14 +2049,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 546,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 948,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1289,
             options: 5,
           },
           leggendaria: {
@@ -1865,14 +2085,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 494,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 870,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1381,
             options: 4,
           },
           leggendaria: {
@@ -1883,14 +2106,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 470,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 772,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1359,
             options: 0,
           },
           leggendaria: {
@@ -1916,14 +2142,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 636,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 960,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1448,
             options: 0,
           },
           leggendaria: {
@@ -1934,14 +2163,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 641,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 975,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1450,
             options: 0,
           },
           leggendaria: {
@@ -1967,14 +2199,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 534,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 815,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1355,
             options: 17,
           },
           leggendaria: {
@@ -1985,14 +2220,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 531,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 820,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1373,
             options: 17,
           },
           leggendaria: {
@@ -2018,14 +2256,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 542,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1206,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1864,
             options: 10,
           },
           leggendaria: {
@@ -2036,14 +2277,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 580,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1173,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1809,
             options: 10,
           },
           leggendaria: {
@@ -2069,14 +2313,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 601,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 960,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1584,
             options: 0,
           },
           leggendaria: {
@@ -2087,14 +2334,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 607,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 944,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1517,
             options: 0,
           },
           leggendaria: {
@@ -2120,14 +2370,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 566,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 874,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1283,
             options: 0,
           },
           leggendaria: {
@@ -2138,14 +2391,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 574,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 863,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1335,
             options: 0,
           },
           leggendaria: {
@@ -2171,14 +2427,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 514,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 850,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1637,
             options: 5,
           },
           leggendaria: {
@@ -2189,14 +2448,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 513,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 850,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1533,
             options: 5,
           },
           leggendaria: {
@@ -2222,14 +2484,17 @@ const data: VersionData = {
           },
           normal: {
             level: 3,
+            notes: 315,
             options: 5,
           },
           hyper: {
             level: 6,
+            notes: 590,
             options: 5,
           },
           another: {
             level: 9,
+            notes: 929,
             options: 5,
           },
           leggendaria: {
@@ -2240,14 +2505,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 320,
             options: 5,
           },
           hyper: {
             level: 6,
+            notes: 618,
             options: 5,
           },
           another: {
             level: 9,
+            notes: 897,
             options: 5,
           },
           leggendaria: {
@@ -2273,14 +2541,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 762,
             options: 2,
           },
           hyper: {
             level: 10,
+            notes: 1265,
             options: 10,
           },
           another: {
             level: 12,
+            notes: 1893,
             options: 10,
           },
           leggendaria: {
@@ -2291,14 +2562,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 761,
             options: 2,
           },
           hyper: {
             level: 10,
+            notes: 1276,
             options: 10,
           },
           another: {
             level: 12,
+            notes: 1901,
             options: 10,
           },
           leggendaria: {
@@ -2324,14 +2598,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 548,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 923,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1486,
             options: 0,
           },
           leggendaria: {
@@ -2342,14 +2619,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 543,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 940,
             options: 1,
           },
           another: {
             level: 11,
+            notes: 1565,
             options: 0,
           },
           leggendaria: {
@@ -2375,14 +2655,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 726,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1115,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1650,
             options: 1,
           },
           leggendaria: {
@@ -2393,14 +2676,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 747,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1181,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1615,
             options: 1,
           },
           leggendaria: {
@@ -2426,14 +2712,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 717,
             options: 4,
           },
           hyper: {
             level: 10,
+            notes: 1276,
             options: 4,
           },
           another: {
             level: 12,
+            notes: 1903,
             options: 4,
           },
           leggendaria: {
@@ -2444,14 +2733,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 728,
             options: 4,
           },
           hyper: {
             level: 10,
+            notes: 1205,
             options: 4,
           },
           another: {
             level: 12,
+            notes: 1861,
             options: 4,
           },
           leggendaria: {
@@ -2477,14 +2769,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 667,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 995,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1492,
             options: 0,
           },
           leggendaria: {
@@ -2495,14 +2790,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 700,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 1009,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1498,
             options: 0,
           },
           leggendaria: {
@@ -2528,14 +2826,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 450,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 762,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1071,
             options: 0,
           },
           leggendaria: {
@@ -2546,14 +2847,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 448,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 797,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1095,
             options: 0,
           },
           leggendaria: {
@@ -2579,14 +2883,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 512,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 832,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1289,
             options: 0,
           },
           leggendaria: {
@@ -2597,14 +2904,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 500,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 785,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1408,
             options: 0,
           },
           leggendaria: {
@@ -2630,14 +2940,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 424,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 805,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1166,
             options: 5,
           },
           leggendaria: {
@@ -2648,14 +2961,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 436,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 830,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1195,
             options: 5,
           },
           leggendaria: {
@@ -2681,14 +2997,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 694,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1139,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1837,
             options: 1,
           },
           leggendaria: {
@@ -2699,14 +3018,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 700,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1210,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1773,
             options: 1,
           },
           leggendaria: {
@@ -2732,14 +3054,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 673,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1017,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1885,
             options: 10,
           },
           leggendaria: {
@@ -2750,14 +3075,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 673,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1002,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1901,
             options: 10,
           },
           leggendaria: {
@@ -2783,14 +3111,17 @@ const data: VersionData = {
           },
           normal: {
             level: 3,
+            notes: 295,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 700,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1120,
             options: 0,
           },
           leggendaria: {
@@ -2801,14 +3132,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 351,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 735,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1143,
             options: 0,
           },
           leggendaria: {
@@ -2834,14 +3168,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 535,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 954,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1408,
             options: 0,
           },
           leggendaria: {
@@ -2852,14 +3189,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 529,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 920,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1381,
             options: 0,
           },
           leggendaria: {
@@ -2885,14 +3225,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 567,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 887,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1345,
             options: 0,
           },
           leggendaria: {
@@ -2903,14 +3246,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 574,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 884,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1350,
             options: 0,
           },
           leggendaria: {
@@ -2936,14 +3282,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 611,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 919,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1370,
             options: 0,
           },
           leggendaria: {
@@ -2954,14 +3303,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 604,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 902,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1344,
             options: 0,
           },
           leggendaria: {
@@ -2987,14 +3339,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 498,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 813,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1082,
             options: 0,
           },
           leggendaria: {
@@ -3005,14 +3360,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 512,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 814,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1096,
             options: 0,
           },
           leggendaria: {
@@ -3038,14 +3396,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 352,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 721,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1083,
             options: 0,
           },
           leggendaria: {
@@ -3056,14 +3417,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 361,
             options: 0,
           },
           hyper: {
             level: 7,
+            notes: 726,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1183,
             options: 0,
           },
           leggendaria: {
@@ -3089,14 +3453,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 543,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 1001,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1647,
             options: 0,
           },
           leggendaria: {
@@ -3107,14 +3474,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 561,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1017,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1634,
             options: 0,
           },
           leggendaria: {
@@ -3140,14 +3510,17 @@ const data: VersionData = {
           },
           normal: {
             level: 8,
+            notes: 719,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1014,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1406,
             options: 0,
           },
           leggendaria: {
@@ -3158,14 +3531,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 698,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1015,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1394,
             options: 0,
           },
           leggendaria: {
@@ -3187,18 +3563,22 @@ const data: VersionData = {
         sp: {
           beginner: {
             level: 3,
+            notes: 271,
             options: 0,
           },
           normal: {
             level: 5,
+            notes: 438,
             options: 5,
           },
           hyper: {
             level: 8,
+            notes: 780,
             options: 5,
           },
           another: {
             level: 10,
+            notes: 1119,
             options: 5,
           },
           leggendaria: {
@@ -3209,14 +3589,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 457,
             options: 5,
           },
           hyper: {
             level: 8,
+            notes: 791,
             options: 5,
           },
           another: {
             level: 10,
+            notes: 1165,
             options: 5,
           },
           leggendaria: {
@@ -3242,14 +3625,17 @@ const data: VersionData = {
           },
           normal: {
             level: 3,
+            notes: 337,
             options: 1,
           },
           hyper: {
             level: 6,
+            notes: 652,
             options: 1,
           },
           another: {
             level: 9,
+            notes: 1004,
             options: 1,
           },
           leggendaria: {
@@ -3260,14 +3646,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 356,
             options: 0,
           },
           hyper: {
             level: 6,
+            notes: 669,
             options: 1,
           },
           another: {
             level: 9,
+            notes: 1028,
             options: 1,
           },
           leggendaria: {
@@ -3293,14 +3682,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 545,
             options: 5,
           },
           hyper: {
             level: 10,
+            notes: 976,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1560,
             options: 5,
           },
           leggendaria: {
@@ -3311,14 +3703,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 593,
             options: 5,
           },
           hyper: {
             level: 10,
+            notes: 1014,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1616,
             options: 5,
           },
           leggendaria: {
@@ -3344,14 +3739,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 425,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 729,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1017,
             options: 5,
           },
           leggendaria: {
@@ -3362,14 +3760,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 446,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 715,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1001,
             options: 5,
           },
           leggendaria: {
@@ -3395,14 +3796,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 717,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1181,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1738,
             options: 0,
           },
           leggendaria: {
@@ -3413,14 +3817,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 718,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1208,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1745,
             options: 1,
           },
           leggendaria: {
@@ -3446,14 +3853,17 @@ const data: VersionData = {
           },
           normal: {
             level: 3,
+            notes: 298,
             options: 1,
           },
           hyper: {
             level: 7,
+            notes: 691,
             options: 5,
           },
           another: {
             level: 10,
+            notes: 1053,
             options: 5,
           },
           leggendaria: {
@@ -3464,14 +3874,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 3,
+            notes: 356,
             options: 1,
           },
           hyper: {
             level: 7,
+            notes: 676,
             options: 5,
           },
           another: {
             level: 10,
+            notes: 931,
             options: 5,
           },
           leggendaria: {
@@ -3493,18 +3906,22 @@ const data: VersionData = {
         sp: {
           beginner: {
             level: 1,
+            notes: 159,
             options: 0,
           },
           normal: {
             level: 4,
+            notes: 412,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 892,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1339,
             options: 0,
           },
           leggendaria: {
@@ -3515,14 +3932,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 406,
             options: 0,
           },
           hyper: {
             level: 8,
+            notes: 898,
             options: 0,
           },
           another: {
             level: 10,
+            notes: 1283,
             options: 0,
           },
           leggendaria: {
@@ -3548,14 +3968,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 592,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 988,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1515,
             options: 0,
           },
           leggendaria: {
@@ -3566,14 +3989,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 564,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 1019,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1514,
             options: 0,
           },
           leggendaria: {
@@ -3599,14 +4025,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 469,
             options: 5,
           },
           hyper: {
             level: 9,
+            notes: 886,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1420,
             options: 1,
           },
           leggendaria: {
@@ -3617,14 +4046,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 463,
             options: 5,
           },
           hyper: {
             level: 9,
+            notes: 852,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1421,
             options: 1,
           },
           leggendaria: {
@@ -3650,14 +4082,17 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 348,
             options: 10,
           },
           hyper: {
             level: 8,
+            notes: 762,
             options: 10,
           },
           another: {
             level: 12,
+            notes: 1309,
             options: 10,
           },
           leggendaria: {
@@ -3668,14 +4103,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 4,
+            notes: 379,
             options: 10,
           },
           hyper: {
             level: 9,
+            notes: 805,
             options: 10,
           },
           another: {
             level: 12,
+            notes: 1316,
             options: 10,
           },
           leggendaria: {
@@ -3701,14 +4139,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 605,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1073,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1515,
             options: 0,
           },
           leggendaria: {
@@ -3719,14 +4160,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 573,
             options: 0,
           },
           hyper: {
             level: 10,
+            notes: 1095,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1506,
             options: 0,
           },
           leggendaria: {
@@ -3752,14 +4196,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 510,
             options: 1,
           },
           hyper: {
             level: 8,
+            notes: 804,
             options: 1,
           },
           another: {
             level: 10,
+            notes: 1075,
             options: 1,
           },
           leggendaria: {
@@ -3770,14 +4217,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 515,
             options: 1,
           },
           hyper: {
             level: 8,
+            notes: 829,
             options: 1,
           },
           another: {
             level: 10,
+            notes: 1099,
             options: 1,
           },
           leggendaria: {
@@ -3803,36 +4253,44 @@ const data: VersionData = {
           },
           normal: {
             level: 4,
+            notes: 431,
             options: 1,
           },
           hyper: {
             level: 7,
+            notes: 671,
             options: 1,
           },
           another: {
             level: 9,
+            notes: 1032,
             options: 1,
           },
           leggendaria: {
             level: 11,
+            notes: 1416,
             options: 1,
           },
         },
         dp: {
           normal: {
             level: 4,
+            notes: 425,
             options: 1,
           },
           hyper: {
             level: 7,
+            notes: 657,
             options: 1,
           },
           another: {
             level: 9,
+            notes: 996,
             options: 1,
           },
           leggendaria: {
             level: 11,
+            notes: 1415,
             options: 1,
           },
         },
@@ -3854,14 +4312,17 @@ const data: VersionData = {
           },
           normal: {
             level: 7,
+            notes: 589,
             options: 1,
           },
           hyper: {
             level: 11,
+            notes: 1119,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1633,
             options: 5,
           },
           leggendaria: {
@@ -3872,14 +4333,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 7,
+            notes: 609,
             options: 1,
           },
           hyper: {
             level: 11,
+            notes: 1156,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1643,
             options: 5,
           },
           leggendaria: {
@@ -3905,14 +4369,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 369,
             options: 5,
           },
           hyper: {
             level: 8,
+            notes: 809,
             options: 5,
           },
           another: {
             level: 11,
+            notes: 1324,
             options: 5,
           },
           leggendaria: {
@@ -3923,14 +4390,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 393,
             options: 5,
           },
           hyper: {
             level: 8,
+            notes: 787,
             options: 5,
           },
           another: {
             level: 11,
+            notes: 1290,
             options: 5,
           },
           leggendaria: {
@@ -3956,14 +4426,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 512,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 915,
             options: 17,
           },
           another: {
             level: 11,
+            notes: 1530,
             options: 17,
           },
           leggendaria: {
@@ -3974,14 +4447,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 520,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 953,
             options: 5,
           },
           another: {
             level: 11,
+            notes: 1618,
             options: 5,
           },
           leggendaria: {
@@ -4007,14 +4483,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 576,
             options: 5,
           },
           hyper: {
             level: 10,
+            notes: 1195,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1714,
             options: 5,
           },
           leggendaria: {
@@ -4025,14 +4504,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 592,
             options: 5,
           },
           hyper: {
             level: 10,
+            notes: 1198,
             options: 5,
           },
           another: {
             level: 12,
+            notes: 1649,
             options: 5,
           },
           leggendaria: {
@@ -4058,14 +4540,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 556,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 901,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1343,
             options: 0,
           },
           leggendaria: {
@@ -4076,14 +4561,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 557,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 889,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1330,
             options: 0,
           },
           leggendaria: {
@@ -4109,14 +4597,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 612,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1208,
             options: 17,
           },
           another: {
             level: 12,
+            notes: 1833,
             options: 17,
           },
           leggendaria: {
@@ -4127,14 +4618,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 612,
             options: 1,
           },
           hyper: {
             level: 10,
+            notes: 1254,
             options: 17,
           },
           another: {
             level: 12,
+            notes: 1801,
             options: 17,
           },
           leggendaria: {
@@ -4160,14 +4654,17 @@ const data: VersionData = {
           },
           normal: {
             level: 6,
+            notes: 524,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 900,
             options: 0,
           },
           another: {
             level: 11,
+            notes: 1329,
             options: 0,
           },
           leggendaria: {
@@ -4178,14 +4675,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 6,
+            notes: 513,
             options: 0,
           },
           hyper: {
             level: 9,
+            notes: 901,
             options: 0,
           },
           another: {
             level: 12,
+            notes: 1323,
             options: 0,
           },
           leggendaria: {
@@ -4211,14 +4711,17 @@ const data: VersionData = {
           },
           normal: {
             level: 5,
+            notes: 519,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 873,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1587,
             options: 1,
           },
           leggendaria: {
@@ -4229,14 +4732,17 @@ const data: VersionData = {
         dp: {
           normal: {
             level: 5,
+            notes: 515,
             options: 1,
           },
           hyper: {
             level: 9,
+            notes: 834,
             options: 1,
           },
           another: {
             level: 12,
+            notes: 1531,
             options: 1,
           },
           leggendaria: {

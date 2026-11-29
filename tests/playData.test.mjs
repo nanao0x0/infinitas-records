@@ -13,11 +13,11 @@ let server
 let csvModule
 let store
 
-function fixture({ beginner = true, lamp = 'HARD CLEAR' } = {}) {
+function fixture({ beginner = true, lamp = 'HARD CLEAR', title = 'TEST SONG', artist = 'TEST ARTIST', score = '100' } = {}) {
   const charts = beginner ? difficulties : difficulties.slice(1)
   return Papa.unparse([
     ['バージョン', 'タイトル', 'アーティスト', ...charts.flatMap((chart) => fields.map((field) => `${chart} ${field}`))],
-    ['1st style', 'TEST SONG', 'TEST ARTIST', ...charts.flatMap(() => ['100', '---', '---', lamp, '1', '---'])],
+    ['1st style', title, artist, ...charts.flatMap(() => [score, '---', '---', lamp, '1', '---'])],
   ])
 }
 
@@ -54,6 +54,107 @@ test('ファイルとテキストで明らかな SP・DP の不一致を検出�
   assert.equal(csvModule.validateCsv(dp, 'DP'), 1)
   assert.equal(csvModule.validateCsv(dp, 'SP'), 1)
   await assert.rejects(() => csvModule.prepareSnapshots({ files: [new File([dp], 'sample_dp_score.csv')] }, 'SP'), /DP のCSV/)
+})
+
+test('DJ LEVELの全ランク境界と差分の切り替わりを判定する', async () => {
+  const { getDjLevel } = await server.ssrLoadModule('/src/pages/search/djLevel.ts')
+  const ranks = ['F', 'E', 'D', 'C', 'B', 'A', 'AA', 'AAA']
+  for (const [index, rank] of ranks.slice(1).entries()) {
+    const boundary = (index + 2) * 20
+    assert.equal(getDjLevel(boundary - 1, 90).rank, ranks[index])
+    assert.equal(getDjLevel(boundary, 90).rank, rank)
+  }
+  assert.deepEqual(getDjLevel(0, 90), { rank: 'F', difference: 'F+0000' })
+  assert.deepEqual(getDjLevel(149, 90), { rank: 'AA', difference: 'AA+0009' })
+  assert.deepEqual(getDjLevel(150, 90), { rank: 'AA', difference: 'AAA-0010' })
+  assert.deepEqual(getDjLevel(160, 90), { rank: 'AAA', difference: 'AAA+0000' })
+  assert.deepEqual(getDjLevel(169, 90), { rank: 'AAA', difference: 'AAA+0009' })
+  assert.deepEqual(getDjLevel(170, 90), { rank: 'AAA', difference: 'MAX-0010' })
+  assert.deepEqual(getDjLevel(180, 90), { rank: 'AAA', difference: 'MAX-0000' })
+  assert.deepEqual(getDjLevel(243, 137), { rank: 'AA', difference: 'AAA-0001' })
+  assert.equal(getDjLevel(null, 90), null)
+  assert.equal(getDjLevel(100, null), null)
+  assert.equal(getDjLevel(181, 90), null)
+})
+
+test('保存済みCSVのスコアをSP・DPそれぞれの総ノーツ数で評価する', async () => {
+  const { buildSongCatalog, readPlayRecords } = await server.ssrLoadModule('/src/pages/search/songCatalog.ts')
+  for (const [style, notes, rank, difference] of [
+    ['SP', 442, 'AA', 'AAA-0016'],
+    ['DP', 409, 'AAA', 'AAA+0042'],
+  ]) {
+    const records = readPlayRecords(fixture({ beginner: style === 'SP', title: 'GRADIUSIC CYBER', artist: 'TAKA', score: '770' }))
+    const catalog = buildSongCatalog(style, records)
+    const chart = catalog.find((song) => song.title === 'GRADIUSIC CYBER').charts[1]
+    assert.equal(chart.notes, notes)
+    assert.deepEqual(chart.djLevel, { rank, difference })
+    const unplayed = catalog.find((song) => song.title === 'GAMBOL').charts[1]
+    assert.equal(unplayed.notes, 137)
+    assert.equal(unplayed.djLevel, null)
+  }
+})
+
+test('楽曲詳細のSP・DP切り替えで対応する譜面とCSVだけを使う', async () => {
+  const { buildSongCatalog, buildSongForPlayStyle, findSongPlayRecord, readPlayRecords } =
+    await server.ssrLoadModule('/src/pages/search/songCatalog.ts')
+  for (const [title, artist, notes] of [['GRADIUSIC CYBER', 'TAKA', 409], ['TEST SONG', 'TEST ARTIST', null]]) {
+    const sp = readPlayRecords(fixture({ title, artist, score: '770' }))
+    const source = buildSongCatalog('SP', sp).find((song) => song.title === title)
+    const dp = fixture({ beginner: false, title, artist, score: '690' })
+    const current = buildSongForPlayStyle(source, 'DP', findSongPlayRecord(source, readPlayRecords(dp, source)))
+    const expected = buildSongCatalog('DP', readPlayRecords(dp)).find((song) => song.title === title)
+
+    assert.deepEqual(current.charts, expected.charts)
+    assert.equal(current.charts[0], null)
+    assert.equal(current.charts[1].notes, notes)
+    assert.equal(current.charts[1].score, 690)
+    assert.equal(source.charts[1].score, 770)
+    const blankChart = buildSongForPlayStyle(source, 'DP').charts[1]
+    assert.equal(blankChart?.score ?? null, null)
+    assert.equal(blankChart?.notes ?? null, notes)
+  }
+})
+
+test('DJ LEVELと難易度の絞り込みを同じ譜面に適用する', async () => {
+  const { buildSongCatalog, readPlayRecords } = await server.ssrLoadModule('/src/pages/search/songCatalog.ts')
+  const { defaultFilters, filterSongs } = await server.ssrLoadModule('/src/pages/search/songFilters.ts')
+  const records = readPlayRecords(fixture({ title: 'GRADIUSIC CYBER', artist: 'TAKA', score: '770' }))
+  const songs = buildSongCatalog('SP', records)
+  const filter = (djLevels, difficulties = []) =>
+    filterSongs(songs, { ...defaultFilters, djLevels, difficulties }, 'title', '').map(({ title }) => title)
+
+  assert.deepEqual(filter(['AA'], ['normal']), ['GRADIUSIC CYBER'])
+  assert.deepEqual(filter(['AA'], ['hyper']), [])
+  assert.deepEqual(filter(['AAA', 'AA']), ['GRADIUSIC CYBER'])
+  assert.deepEqual(filter(['F']), [])
+})
+
+test('楽曲を昇順・降順で並べ替え、値がない曲を末尾に置く', async () => {
+  const { sortSongs } = await server.ssrLoadModule('/src/pages/search/songSort.ts')
+  const { defaultFilters } = await server.ssrLoadModule('/src/pages/search/songFilters.ts')
+  const chart = (level, score, notes, lastPlayed) => ({ level, score, notes, lastPlayed })
+  const songs = [
+    { title: 'C', versionIds: [], charts: [null, chart(null, null, null, null)] },
+    { title: 'B', versionIds: ['iidx2'], charts: [null, chart(3, 160, 100, '2026/11/01 10:00'), chart(11, 198, 100, '2026/11/05 09:00')] },
+    { title: 'A', versionIds: ['iidx1'], charts: [null, chart(5, 90, 50, '2026-11-02 10:00:00'), chart(9, 80, 100, '2026-11-03 09:00')] },
+  ]
+  const sorted = (key, direction, difficulties = []) =>
+    sortSongs(songs, { ...defaultFilters, difficulties }, { key, direction }).map(({ title }) => title)
+
+  assert.deepEqual(sorted('version', 'asc'), ['A', 'B', 'C'])
+  assert.deepEqual(sorted('version', 'desc'), ['B', 'A', 'C'])
+  assert.deepEqual(sorted('title', 'asc'), ['A', 'B', 'C'])
+  assert.deepEqual(sorted('title', 'desc'), ['C', 'B', 'A'])
+  assert.deepEqual(sorted('level', 'asc'), ['B', 'A', 'C'])
+  assert.deepEqual(sorted('level', 'desc'), ['B', 'A', 'C'])
+  assert.deepEqual(sorted('scoreRate', 'asc'), ['A', 'B', 'C'])
+  assert.deepEqual(sorted('scoreRate', 'desc'), ['B', 'A', 'C'])
+  assert.deepEqual(sorted('lastPlayed', 'asc'), ['B', 'A', 'C'])
+  assert.deepEqual(sorted('lastPlayed', 'desc'), ['B', 'A', 'C'])
+  for (const key of ['level', 'scoreRate', 'lastPlayed']) {
+    assert.deepEqual(sorted(key, 'desc', ['normal']), ['A', 'B', 'C'])
+  }
+  assert.deepEqual(songs.map(({ title }) => title), ['C', 'B', 'A'])
 })
 
 test('v2 のプレーデータを引き継ぎ、ZIP の再取り込みでも同時刻の順序を維持する', async () => {

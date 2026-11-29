@@ -16,6 +16,7 @@ import {
 } from "./songFilters";
 import { useSongCatalog } from "./useSongCatalog";
 import type { CatalogSong } from "./songCatalog";
+import { readSongSort, saveSongSort, sortSongs, type SongSort } from "./songSort";
 
 const SongDetailModal = lazy(
   () => import("../../components/song-detail/SongDetailModal"),
@@ -35,6 +36,11 @@ export default function SongSearchResults({
   keyword,
 }: SongSearchResultsProps) {
   const { songs, failed, loading } = useSongCatalog(playStyle);
+  const [sort, setSort] = useState(readSongSort);
+  const changeSort = useCallback((next: SongSort) => {
+    setSort(next);
+    saveSongSort(next);
+  }, []);
   const [selection, setSelection] = useState<{
     song: CatalogSong;
     playStyle: PlayStyle;
@@ -52,15 +58,19 @@ export default function SongSearchResults({
     [filters, target, keyword],
   );
   const deferredCriteria = useDeferredValue(criteria);
-  const results = useMemo(
-    () =>
-      filterSongs(
-        songs,
-        deferredCriteria.filters,
-        deferredCriteria.target,
-        deferredCriteria.keyword,
-      ),
+  const deferredSort = useDeferredValue(sort);
+  const filteredSongs = useMemo(
+    () => filterSongs(
+      songs,
+      deferredCriteria.filters,
+      deferredCriteria.target,
+      deferredCriteria.keyword,
+    ),
     [songs, deferredCriteria],
+  );
+  const results = useMemo(
+    () => sortSongs(filteredSongs, deferredCriteria.filters, deferredSort),
+    [filteredSongs, deferredCriteria.filters, deferredSort],
   );
 
   return (
@@ -78,6 +88,9 @@ export default function SongSearchResults({
         total={songs.length}
         loading={loading}
         onOpenSong={openSong}
+        sort={sort}
+        appliedSort={deferredSort}
+        onSortChange={changeSort}
       />
       {selection && (
         <Suspense fallback={null}>

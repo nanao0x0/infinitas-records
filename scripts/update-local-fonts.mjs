@@ -2,14 +2,14 @@ import { mkdir, writeFile } from 'node:fs/promises'
 
 // Keep this list in sync with the Material Symbols used by the UI.
 const icons = [
-  'add_circle', 'arrow_forward', 'bar_chart', 'check', 'check_circle', 'close',
+  'add_circle', 'arrow_forward', 'artist', 'bar_chart', 'check', 'check_circle', 'close',
   'compare_arrows', 'dark_mode', 'database', 'delete', 'delete_sweep', 'description',
   'donut_large', 'download', 'edit_note', 'equalizer', 'error', 'expand_less',
   'expand_more', 'folder_zip', 'grid_view', 'history', 'hourglass_bottom', 'image',
-  'info', 'keyboard_arrow_down', 'leaderboard', 'library_music', 'light_mode',
-  'local_fire_department', 'menu', 'monitoring', 'open_in_new', 'reset_settings',
+  'info', 'keyboard_arrow_down', 'leaderboard', 'library_music', 'light_mode', 'lists',
+  'local_fire_department', 'menu', 'monitoring', 'music_note_2', 'open_in_new', 'reset_settings',
   'search', 'share', 'show_chart', 'target', 'trending_up', 'trophy', 'tune',
-  'upload_file', 'view_list', 'warning',
+  'upload_file', 'warning',
 ]
 
 const directory = new URL('../public/fonts/', import.meta.url)
@@ -35,7 +35,7 @@ async function fetchFont(params) {
 }
 
 const [symbols, anton, symbolsLicense, antonLicense] = await Promise.all([
-  fetchFont({ family: 'Material Symbols Outlined', icon_names: icons.sort().join(','), display: 'block' }),
+  fetchFont({ family: 'Material Symbols Outlined:FILL@0..1', icon_names: icons.sort().join(','), display: 'block' }),
   fetchFont({ family: 'Anton', text: 'INFINITAS Records', display: 'swap' }),
   fetchFile('https://raw.githubusercontent.com/google/material-design-icons/master/LICENSE').then((response) => response.text()),
   fetchFile('https://raw.githubusercontent.com/google/fonts/main/ofl/anton/OFL.txt').then((response) => response.text()),
@@ -43,7 +43,7 @@ const [symbols, anton, symbolsLicense, antonLicense] = await Promise.all([
 
 await mkdir(directory, { recursive: true })
 for (const [name, contents] of [
-  ['material-symbols-outlined.woff2', symbols],
+  ['material-symbols-outlined-fill-v2.woff2', symbols],
   ['anton-logo.woff2', anton],
   ['material-symbols-LICENSE.txt', symbolsLicense],
   ['anton-LICENSE.txt', antonLicense],

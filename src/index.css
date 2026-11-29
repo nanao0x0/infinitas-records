@@ -11,7 +11,7 @@
 
 @font-face {
   font-family: "Material Symbols Outlined";
-  src: url("/fonts/material-symbols-outlined.woff2") format("woff2");
+  src: url("/fonts/material-symbols-outlined-fill-v2.woff2") format("woff2");
   font-weight: 400;
   font-display: block;
 }
@@ -36,4 +36,36 @@
   --font-sans: "Noto Sans JP", system-ui, sans-serif;
   --font-dashboard: "Noto Sans", var(--font-sans);
   --font-logo: "Anton", var(--font-sans);
+}
+
+@supports (top: anchor(bottom)) {
+  .search-display-popover {
+    position-anchor: auto;
+    inset: auto;
+    top: anchor(bottom);
+    right: anchor(right);
+    margin: 0.375rem 0 0;
+    position-try-fallbacks: flip-block, flip-inline;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [popover] {
+    opacity: 0;
+    translate: 0 -0.25rem;
+    transition: opacity 150ms ease-out, translate 150ms ease-out,
+      display 150ms allow-discrete, overlay 150ms allow-discrete;
+  }
+
+  [popover]:popover-open {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    [popover]:popover-open {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+  }
 }

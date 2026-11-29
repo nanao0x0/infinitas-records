@@ -33,6 +33,13 @@ export function useTheme() {
     return () => deviceTheme.removeEventListener('change', updateDeviceTheme)
   }, [savedTheme])
 
+  useEffect(() => {
+    if (savedTheme === null) return
+
+    document.getElementById('theme-color-light')?.setAttribute('media', savedTheme === 'light' ? 'all' : 'not all')
+    document.getElementById('theme-color-dark')?.setAttribute('media', savedTheme === 'dark' ? 'all' : 'not all')
+  }, [savedTheme])
+
   const isDark = savedTheme === null ? deviceIsDark : savedTheme === 'dark'
 
   function toggleTheme() {
