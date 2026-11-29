@@ -59,7 +59,7 @@ export function AppLayout({ children, currentPath, isDark, toggleTheme }: AppLay
             <Sidebar currentPath={currentPath} isDark={isDark} onToggleTheme={toggleTheme} snapshotSummary={snapshotSummary} />
           </aside>
 
-          <main id="main-content" tabIndex={-1} className="min-w-0 flex-1 p-4 sm:p-6 md:h-dvh md:overflow-auto md:p-10 md:[scrollbar-gutter:stable]">
+          <main id="main-content" className="min-w-0 flex-1 p-4 sm:p-6 md:h-dvh md:overflow-auto md:p-10 md:[scrollbar-gutter:stable]">
             <div className="mx-auto max-w-[1200px]">{children}</div>
           </main>
         </div>

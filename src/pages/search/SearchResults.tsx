@@ -47,8 +47,6 @@ function readChartVisibility(): ChartVisibility {
 
 const listColumns =
   "grid grid-cols-[minmax(0,1fr)_360px] items-center gap-4 px-4 md:grid-cols-[minmax(0,1fr)_400px]";
-const listFocusClass =
-  "outline-none [-webkit-tap-highlight-color:transparent] focus-visible:-outline-offset-2 focus-visible:outline-2 focus-visible:outline-solid focus-visible:outline-zinc-500 dark:focus-visible:outline-zinc-400";
 const panelClass =
   "rounded-md border border-zinc-200 bg-white dark:border-zinc-700 dark:bg-zinc-800";
 const selectedClass =
@@ -344,8 +342,7 @@ function ShortSongList({
         <div key={version ?? "all"}>
           {version !== null && <VersionHeading version={version} count={songs.length} />}
           <div
-            className={`${panelClass} ${listFocusClass} overflow-x-auto`}
-            tabIndex={0}
+            className={`${panelClass} overflow-x-auto`}
             role="region"
             aria-label={version === null ? "楽曲一覧" : `${version}の楽曲一覧`}
           >
@@ -443,8 +440,7 @@ function VirtualSongList({
   return (
     <div
       ref={container}
-      className={card ? "min-w-0" : `${listFocusClass} min-w-0 overflow-x-auto overflow-y-hidden`}
-      tabIndex={card ? undefined : 0}
+      className={card ? "min-w-0" : "min-w-0 overflow-x-auto overflow-y-hidden"}
       role="region"
       aria-label={card ? "楽曲カード" : "楽曲一覧"}
       data-virtualized-list

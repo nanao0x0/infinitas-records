@@ -26,7 +26,6 @@ export function ScrollToTopButton() {
     // A virtual list can adjust its measured height while a smooth scroll is running.
     const behavior = reducedMotion || main?.querySelector('[data-virtualized-list]') ? 'instant' : 'smooth'
 
-    main?.focus({ preventScroll: true })
     if (main?.scrollTop) main.scrollTo({ top: 0, behavior })
     if (window.scrollY) window.scrollTo({ top: 0, behavior })
   }

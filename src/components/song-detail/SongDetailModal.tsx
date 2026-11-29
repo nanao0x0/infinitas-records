@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import {
   DIFFICULTY_KEYS,
   MUSIC_OPTIONS,
@@ -50,7 +50,6 @@ export default function SongDetailModal({
   onClose,
 }: SongDetailModalProps) {
   const { dialogProps, requestClose } = useSlideDialog(onClose);
-  const title = useRef<HTMLHeadingElement>(null);
   const titleId = useId();
   const panelId = useId();
   const [playStyle, setPlayStyle] = useState(initialPlayStyle);
@@ -65,9 +64,6 @@ export default function SongDetailModal({
   const selected = enabled.includes(requested)
     ? requested
     : enabled.includes(3) ? 3 : (enabled[0] ?? -1);
-  useEffect(() => {
-    title.current?.focus({ preventScroll: true });
-  }, []);
   const chart = charts[selected];
   const diff = difficulties[selected];
   const lamp = chart?.lamp ? lamps[chart.lamp] : undefined;
@@ -91,10 +87,8 @@ export default function SongDetailModal({
       <header className="flex items-start justify-between gap-4 border-b border-zinc-200 px-4 pt-4 pb-4 sm:px-6 sm:pt-5 dark:border-zinc-700">
         <div className="min-w-0">
           <h2
-            ref={title}
             id={titleId}
-            tabIndex={-1}
-            className="text-xl leading-tight font-bold tracking-wide wrap-anywhere text-zinc-900 outline-none sm:text-2xl dark:text-zinc-50"
+            className="text-xl leading-tight font-bold tracking-wide wrap-anywhere text-zinc-900 sm:text-2xl dark:text-zinc-50"
           >
             {song.title}
           </h2>
