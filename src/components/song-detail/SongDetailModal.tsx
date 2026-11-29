@@ -346,6 +346,7 @@ export default function SongDetailModal({
               {points?.length ? (
                 <ScoreHistoryChart
                   points={points}
+                  notes={chart.notes}
                   lightColor={accents[selected][1]}
                   darkColor={accents[selected][2]}
                 />

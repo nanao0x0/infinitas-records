@@ -13,6 +13,14 @@ export const djLevels = thresholds.map(({ label }) => label).reverse();
 
 const targets = [...thresholds, { label: "MAX", ninths: 9 }] as const;
 
+function minimumScore(maxScore: number, ninths: number) {
+  return Math.ceil((maxScore * ninths) / 9);
+}
+
+export function getDjLevelThresholds(maxScore: number) {
+  return thresholds.map(({ label, ninths }) => ({ label, score: minimumScore(maxScore, ninths) }));
+}
+
 export function getDjLevel(score: number | null, notes: number | null) {
   if (notes == null || notes <= 0 || score == null) return null;
   const maxScore = notes * 2;
@@ -25,7 +33,7 @@ export function getDjLevel(score: number | null, notes: number | null) {
     const previous = targets[index - 1];
     return !previous || scaledScore * 2 >= maxScore * (previous.ninths + ninths);
   })!;
-  const delta = score - Math.ceil((maxScore * target.ninths) / 9);
+  const delta = score - minimumScore(maxScore, target.ninths);
   const sign = delta < 0 || target.label === "MAX" ? "-" : "+";
 
   return {

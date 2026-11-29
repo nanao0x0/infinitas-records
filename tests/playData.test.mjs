@@ -57,7 +57,7 @@ test('ファイルとテキストで明らかな SP・DP の不一致を検出�
 })
 
 test('DJ LEVELの全ランク境界と差分の切り替わりを判定する', async () => {
-  const { getDjLevel } = await server.ssrLoadModule('/src/pages/search/djLevel.ts')
+  const { getDjLevel, getDjLevelThresholds } = await server.ssrLoadModule('/src/pages/search/djLevel.ts')
   const ranks = ['F', 'E', 'D', 'C', 'B', 'A', 'AA', 'AAA']
   for (const [index, rank] of ranks.slice(1).entries()) {
     const boundary = (index + 2) * 20
@@ -72,6 +72,11 @@ test('DJ LEVELの全ランク境界と差分の切り替わりを判定する', 
   assert.deepEqual(getDjLevel(170, 90), { rank: 'AAA', difference: 'MAX-0010' })
   assert.deepEqual(getDjLevel(180, 90), { rank: 'AAA', difference: 'MAX-0000' })
   assert.deepEqual(getDjLevel(243, 137), { rank: 'AA', difference: 'AAA-0001' })
+  assert.deepEqual(getDjLevelThresholds(274).slice(-3), [
+    { label: 'A', score: 183 },
+    { label: 'AA', score: 214 },
+    { label: 'AAA', score: 244 },
+  ])
   assert.equal(getDjLevel(null, 90), null)
   assert.equal(getDjLevel(100, null), null)
   assert.equal(getDjLevel(181, 90), null)
