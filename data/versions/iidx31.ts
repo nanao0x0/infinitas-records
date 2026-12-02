@@ -2355,6 +2355,63 @@ const data: VersionData = {
       },
     },
     {
+      genre: "UK HARDCORE",
+      title: "Seven Times Four",
+      artist: "Hommarju",
+      bpm: {
+        min: 170,
+        max: null,
+      },
+      difficulty: {
+        sp: {
+          beginner: {
+            level: null,
+            options: 0,
+          },
+          normal: {
+            level: 5,
+            notes: 597,
+            options: 0,
+          },
+          hyper: {
+            level: 9,
+            notes: 1023,
+            options: 0,
+          },
+          another: {
+            level: 12,
+            notes: 1763,
+            options: 0,
+          },
+          leggendaria: {
+            level: null,
+            options: 0,
+          },
+        },
+        dp: {
+          normal: {
+            level: 5,
+            notes: 614,
+            options: 0,
+          },
+          hyper: {
+            level: 9,
+            notes: 1043,
+            options: 0,
+          },
+          another: {
+            level: 12,
+            notes: 1690,
+            options: 0,
+          },
+          leggendaria: {
+            level: null,
+            options: 0,
+          },
+        },
+      },
+    },
+    {
       genre: "TECHNICAL ELECTRO",
       title: "Shapeshifter",
       artist: "Avans",

@@ -1780,6 +1780,63 @@ const data: VersionData = {
       },
     },
     {
+      genre: "CAPTIVATE",
+      title: "IIDX RED Ending (Ryu☆Remix)",
+      artist: "Remixed by Ryu☆",
+      bpm: {
+        min: 155,
+        max: null,
+      },
+      difficulty: {
+        sp: {
+          beginner: {
+            level: null,
+            options: 0,
+          },
+          normal: {
+            level: 4,
+            notes: 327,
+            options: 1,
+          },
+          hyper: {
+            level: 7,
+            notes: 607,
+            options: 1,
+          },
+          another: {
+            level: 9,
+            notes: 938,
+            options: 1,
+          },
+          leggendaria: {
+            level: null,
+            options: 0,
+          },
+        },
+        dp: {
+          normal: {
+            level: 4,
+            notes: 384,
+            options: 1,
+          },
+          hyper: {
+            level: 8,
+            notes: 697,
+            options: 1,
+          },
+          another: {
+            level: 10,
+            notes: 1019,
+            options: 1,
+          },
+          leggendaria: {
+            level: null,
+            options: 0,
+          },
+        },
+      },
+    },
+    {
       genre: "BIGBAND JAZZ",
       title: "innocent revolver",
       artist: "OSTER project",
