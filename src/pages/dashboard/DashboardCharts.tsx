@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import type { Chart, ChartConfiguration } from "chart.js";
+import { djLevels } from "../search/djLevel";
 import { LampBadge, PanelTitle, PreviewSelect } from "./dashboardPresentation";
 import { getLampColors } from "./dashboardLampColors";
 import { DashboardTrendLoading } from "./DashboardLoading";
@@ -10,22 +11,35 @@ import {
   lampOrder,
   levels,
   panelClass,
-  totalLampCount,
   type DashboardData,
   type Lamp,
 } from "./dashboardData";
-import type {
-  DashboardPreferences,
-  UpdateDashboardPreference,
+import {
+  levelChartOptions,
+  type DashboardPreferences,
+  type UpdateDashboardPreference,
 } from "./dashboardPreferences";
 
 type ChartSeries =
   | { kind: "trend"; data: DashboardData["trend"] }
   | { kind: "lamps"; data: DashboardData["lampCounts"] }
   | { kind: "levels"; data: DashboardData["levelClear"] }
+  | { kind: "levelScores"; data: DashboardData["levelScores"] }
   | { kind: "tendency"; data: DashboardData["playTendencyTop5"] };
 const trendLamps = lampOrder.slice(0, -1);
 const levelLamps = [...lampOrder].reverse();
+const scoreRanks = ["UNRATED", ...djLevels.toReversed()] as const;
+const scoreColors = {
+  AAA: "#eab308",
+  AA: "#0ea5e9",
+  A: "#2563eb",
+  B: "#8b5cf6",
+  C: "#db2777",
+  D: "#dc2626",
+  E: "#ea580c",
+  F: "#a16207",
+  UNRATED: "#a1a1aa",
+};
 const allVisible: Lamp[] = [];
 
 function chartConfig(
@@ -107,30 +121,40 @@ function chartConfig(
     };
     return config;
   }
-  if (kind === "levels") {
-    const order = levelLamps;
-    return {
-      type: "bar",
-      data: {
-        labels: data.map(({ lv }) => `Lv.${lv}`),
-        datasets: order.map((lamp) => ({
+  if (kind === "levels" || kind === "levelScores") {
+    const categories = kind === "levels"
+      ? levelLamps.map((lamp) => ({
           label: lampLegendLabel(lamp),
           backgroundColor: lampColors[lamp],
           hidden: hidden.includes(lamp),
-          data: data.map((row) => {
-            const total = totalLampCount(row);
-            return total ? Number(((row[lamp] / total) * 100).toFixed(1)) : 0;
-          }),
+          counts: data.map((row) => row[lamp]),
+        }))
+      : scoreRanks.map((rank) => ({
+          label: rank === "UNRATED" ? "DJ LEVELなし" : rank,
+          backgroundColor: scoreColors[rank],
+          hidden: false,
+          counts: data.map((row) => row[rank]),
+        }));
+    const totals = data.map((_, index) => categories.reduce((sum, { counts }) => sum + counts[index], 0));
+    return {
+      type: "bar",
+      data: {
+        labels: totals.map((_, index) => `Lv.${index + 1}`),
+        datasets: categories.map(({ counts, ...style }) => ({
+          ...style,
+          data: totals.map((total, index) => total ? (counts[index] / total) * 100 : 0),
         })),
       },
       options: {
         ...base,
         plugins: {
-          legend: { ...legend, reverse: true },
+          legend: kind === "levels"
+            ? { ...legend, reverse: true }
+            : { position: legend.position, labels: legend.labels, reverse: true },
           tooltip: {
             callbacks: {
               label: (item) =>
-                `${item.dataset.label}: ${item.parsed.y}% (${data[item.dataIndex][order[item.datasetIndex]]}譜面)`,
+                `${item.dataset.label}: ${Number((item.parsed.y ?? 0).toFixed(1))}% (${categories[item.datasetIndex].counts[item.dataIndex]}譜面)`,
             },
           },
         },
@@ -234,11 +258,15 @@ export function DashboardCharts({
   preferences: DashboardPreferences;
   updatePreference: UpdateDashboardPreference;
 }) {
-  const { trendLevel, hiddenTrendLamps, hiddenLevelLamps } = preferences;
-  const { trend, lampCounts: totals, levelClear, playTendencyTop5 } = data;
+  const { trendLevel, hiddenTrendLamps, hiddenLevelLamps, levelChartMode } = preferences;
+  const { trend, lampCounts: totals, levelClear, levelScores, playTendencyTop5 } = data;
+  const showScores = levelChartMode === "score";
+  const levelTitle = showScores ? "レベル別スコア分布" : "レベル別クリア率（ランプ種類別）";
   const trendSeries = useMemo<ChartSeries>(() => ({ kind: "trend", data: trend }), [trend]);
   const lampsSeries = useMemo<ChartSeries>(() => ({ kind: "lamps", data: totals }), [totals]);
-  const levelSeries = useMemo<ChartSeries>(() => ({ kind: "levels", data: levelClear }), [levelClear]);
+  const levelSeries = useMemo<ChartSeries>(() => showScores
+    ? { kind: "levelScores", data: levelScores }
+    : { kind: "levels", data: levelClear }, [showScores, levelScores, levelClear]);
   const tendencySeries = useMemo<ChartSeries>(() => ({ kind: "tendency", data: playTendencyTop5 }), [playTendencyTop5]);
   const rate = data.chartCount
     ? Math.round((clearedCount(totals) / data.chartCount) * 100)
@@ -340,19 +368,25 @@ export function DashboardCharts({
         <section className={`${panelClass} p-4 lg:col-span-8`}>
           <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
             <PanelTitle
-              title="レベル別クリア率（ランプ種類別）"
+              title={levelTitle}
               icon="bar_chart"
               color="text-cyan-500"
-              description="Lv.1〜Lv.12 各レベルのランプ構成割合（ホバーで割合・実数値を表示）"
+              description={showScores
+                ? "各レベルのDJ LEVEL構成比（未プレー・判定できない譜面を含む）"
+                : "Lv.1〜Lv.12 各レベルのランプ構成割合（ホバーで割合・実数値を表示）"}
             />
-            <span className="text-[11px] text-zinc-400 dark:text-zinc-500">
-              ※ 凡例クリックでランプ表示切替
-            </span>
+            <PreviewSelect
+              label="レベル別グラフの表示項目"
+              options={levelChartOptions}
+              value={levelChartMode}
+              onChange={(value) => updatePreference("levelChartMode", value === "score" ? "score" : "lamp")}
+            />
           </div>
           <div className="relative h-72">
             <PreviewChart
+              key={levelChartMode}
               series={levelSeries}
-              label="レベル別クリア率"
+              label={levelTitle}
               dark={isDark}
               hidden={hiddenLevelLamps}
               onToggle={(lamp) => toggleLamp("hiddenLevelLamps", lamp)}

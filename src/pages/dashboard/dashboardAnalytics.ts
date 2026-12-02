@@ -20,6 +20,9 @@ async function loadSnapshotCatalog(id: string, playStyle: PlayStyle, signal: Abo
 function summarize(songs: CatalogSong[], includeDetails: boolean) {
   const lampCounts = emptyLampCounts()
   const levelClear = Array.from({ length: 12 }, (_, index) => ({ lv: index + 1, ...emptyLampCounts() }))
+  const levelScores: DashboardData['levelScores'] = includeDetails
+    ? levelClear.map(() => ({ AAA: 0, AA: 0, A: 0, B: 0, C: 0, D: 0, E: 0, F: 0, UNRATED: 0 }))
+    : []
   const playsByLevel = Array<number>(12).fill(0)
   const versionCounts = new Map<string, VersionProgress>()
   const tracks: DashboardTrack[] = []
@@ -41,6 +44,7 @@ function summarize(songs: CatalogSong[], includeDetails: boolean) {
       totalPlays += chart.plays ?? 0
 
       const level = chart.level === null ? undefined : levelClear[chart.level - 1]
+      if (includeDetails && level) levelScores[level.lv - 1][chart.djLevel?.rank ?? 'UNRATED']++
       if (chart.lamp) {
         lampCounts[chart.lamp]++
         if (level) level[chart.lamp]++
@@ -69,7 +73,7 @@ function summarize(songs: CatalogSong[], includeDetails: boolean) {
     .filter(({ plays }) => plays > 0).sort((a, b) => b.plays - a.plays).slice(0, 5)
   const versions = Array.from(versionCounts.values()).filter(({ counts }) => totalLampCount(counts) > 0).reverse()
 
-  return { chartCount, playedCount, totalPlays, lampCounts, levelClear, playTendencyTop5, versions, tracks }
+  return { chartCount, playedCount, totalPlays, lampCounts, levelClear, levelScores, playTendencyTop5, versions, tracks }
 }
 
 function compareTracks(before: DashboardTrack[], after: DashboardTrack[]) {

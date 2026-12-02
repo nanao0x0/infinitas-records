@@ -1,8 +1,10 @@
 import { lamps } from '../search/searchPresentation'
+import type { djLevels } from '../search/djLevel'
 import type { CatalogSong } from '../search/songCatalog'
 import type { ComparisonTab } from './dashboardPreferences'
 export type Lamp = keyof typeof lamps
 export type LampCounts = Record<Lamp, number>
+type ScoreCounts = Record<(typeof djLevels)[number] | 'UNRATED', number>
 export type VersionProgress = {
   name: string
   counts: LampCounts
@@ -51,6 +53,7 @@ export type DashboardData = {
   comparisonSnapshots: ComparisonSnapshot[]
   trend: { label: string; counts: LampCounts; levels: LampCounts[] }[]
   levelClear: (LampCounts & { lv: number })[]
+  levelScores: ScoreCounts[]
   lampCounts: LampCounts
   chartCount: number
   playedCount: number

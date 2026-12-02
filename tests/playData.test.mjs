@@ -197,6 +197,33 @@ test('v2 のプレーデータを引き継ぎ、ZIP の再取り込みでも同�
   assert.deepEqual((await store.listSnapshots()).map(({ name }) => name), names)
 })
 
+test('ダッシュボードは保存済みのEXスコアをSP・DP別にレベルごとのDJ LEVELへ集計する', async () => {
+  const { loadDashboardData } = await server.ssrLoadModule('/src/pages/dashboard/dashboardAnalytics.ts')
+  for (const [style, level, rank] of [['SP', 5, 'AA'], ['DP', 4, 'AAA']]) {
+    const { data: [header, row] } = Papa.parse(fixture({ beginner: style === 'SP', title: 'GRADIUSIC CYBER', artist: 'TAKA', score: '770', lamp: 'FAILED' }))
+    for (const difficulty of difficulties.filter((difficulty) => difficulty !== 'NORMAL')) {
+      if (!header.includes(`${difficulty} スコア`)) continue
+      row[header.indexOf(`${difficulty} スコア`)] = '0'
+      row[header.indexOf(`${difficulty} プレー回数`)] = '0'
+      row[header.indexOf(`${difficulty} クリアタイプ`)] = 'NO PLAY'
+    }
+    const [snapshot] = await csvModule.prepareSnapshots({ text: Papa.unparse([header, row]) }, style)
+    assert.deepEqual(await store.saveSnapshots([snapshot], false), { saved: true, count: 1 })
+    try {
+      const { data } = await loadDashboardData(style, new AbortController().signal)
+      const scores = data.levelScores[level - 1]
+      assert.equal(scores[rank], 1)
+      assert.equal(data.levelClear[level - 1].FAILED, 1)
+      assert.ok(scores.UNRATED > 0)
+      const ratedCount = data.levelScores.reduce((sum, counts) =>
+        sum + Object.values(counts).reduce((total, count) => total + count, 0) - counts.UNRATED, 0)
+      assert.equal(ratedCount, 1)
+    } finally {
+      await store.deleteSnapshots([snapshot.id])
+    }
+  }
+})
+
 test('同じソースでビルドした場合は同じアセット名になる', async () => {
   async function assetNames() {
     const result = await build({ logLevel: 'error', build: { write: false } })

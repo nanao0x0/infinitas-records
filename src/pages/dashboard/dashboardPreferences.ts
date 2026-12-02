@@ -23,6 +23,11 @@ export const candidateSortOptions = [
 ] as const;
 export const defaultCandidateBp = "20";
 
+export const levelChartOptions = [
+  { value: "lamp", label: "クリアランプ" },
+  { value: "score", label: "スコア" },
+] as const;
+
 export const difficultyOptions = [
   { value: "ALL", label: "全難易度" },
   ...difficulties.map(({ name }) => ({ value: name, label: name })),
@@ -34,6 +39,7 @@ export type DashboardPreferences = {
   shareFocus: ComparisonTab;
   excludeFailed: boolean;
   trendLevel: string;
+  levelChartMode: (typeof levelChartOptions)[number]["value"];
   versionLevel: string;
   candidateLevel: string;
   targetLamp: (typeof candidateTargets)[number]["value"];
@@ -60,6 +66,7 @@ const defaults: DashboardPreferences = {
   shareFocus: "all",
   excludeFailed: false,
   trendLevel: "ALL",
+  levelChartMode: "lamp",
   versionLevel: "ALL",
   candidateLevel: "12",
   targetLamp: "HARD",
@@ -109,6 +116,11 @@ function readPreferences(): DashboardPreferences {
       ),
       excludeFailed: saved?.excludeFailed === true,
       trendLevel: choose(saved?.trendLevel, levelValues, defaults.trendLevel),
+      levelChartMode: choose(
+        saved?.levelChartMode,
+        levelChartOptions.map(({ value }) => value),
+        defaults.levelChartMode,
+      ),
       versionLevel: choose(
         saved?.versionLevel,
         levelValues,
